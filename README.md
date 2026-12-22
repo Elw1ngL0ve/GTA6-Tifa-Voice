@@ -1,22 +1,66 @@
-# GTA6 蒂法英文语音 1.0.2
+# GTA6 蒂法 Mod 英文语音包 1.0.2
 
-已安装 [VODKA 版蒂法 Mod](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 的玩家，请按当前**语音包版本**选择下载。解压后运行 **`TifaVoice102.exe`**，无需独立下载器。
+这是给**已经装好蒂法角色 Mod** 的玩家用的。进游戏能看到蒂法，想让她说英语时也换成蒂法的声音，就按下面做。
 
-| 当前安装情况 | 需要下载的文件 |
+## 第 1 步　选一行下载
+
+| 你现在的情况 | 点这里下载 |
 | --- | --- |
-| 已有英文语音 1.0.0 或 1.0.1 | 只需[累积补丁](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip) · 706.94 MB |
-| 首次安装英文语音 | [完整包 Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) · 1.74 GB 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) · 1.72 GB，两个都要下载 |
+| 只装了蒂法人物，第一次装语音，或者不确定自己的语音版本 | 先点 [下载第 1 个压缩包（1.74 GB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip)，再点 [下载第 2 个压缩包（1.72 GB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip)。**两个都要下** |
+| 已经装过英文语音 1.0.0 或 1.0.1 | 只点 [下载更新补丁（706.94 MB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip)。**只下这一个** |
 
-完整包和累积补丁二选一。1.0.2 已包含剧情更新，无需再装 1.0.1。
+**装过蒂法人物，不等于装过语音。** 只装了人物就选第一行。两个方案选一个就够了，装完都是 1.0.2。用蒂法角色 Mod 时，不用下载 `TifaVoiceDownloader.exe`。
 
-### 安装和更新
+还没装人物？先去 [蒂法角色 Mod 下载页](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 安装 VODKA 版。想保留露西亚的外观、只换声音，展开本页下方的“只换声音”教程。
 
-支持 Windows x64 上的蒂法 Mod 2.1.6 至 2.1.9 及配套的 VODKA 0.8.1、0.9.0-rc.4 和 0.9.0。暂不支持 LMB 和 LarpCity。
+## 第 2 步　解压到桌面的新文件夹
 
-1. 关闭游戏和启动器。解压后，安装盘另留 4 GB 空间。若曾把语音改名为 `TifaEN.off`，先改回 `TifaEN.voice`。
-2. 解压到游戏目录以外的新文件夹。更新时将 `Tracks.bin` 与 `TifaVoice102.exe` 放在一起。首次安装时将两个 ZIP 解压到同一文件夹，确保 `TifaEN.voice.001`、`TifaEN.voice.002` 和 `TifaVoice102.exe` 在一起。
-3. 运行 `TifaVoice102.exe`，选择平时使用的 `vodka-launcher.exe`、`TifaBridge.exe` 或已安装的 `TifaMod/TifaEN.voice`，核对路径并确认。安装器会自动合并、校验语音并更新配套播放器和桥接程序。
-4. 等待完成提示后从原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕语言可以单独设置。
+1. 退出游戏，把 VODKA 启动器也关掉。
+2. 在桌面空白处点鼠标右键，选 **新建 → 文件夹**，把它取名为 **蒂法语音**。
+3. 打开电脑的 **下载** 文件夹。找到刚才下载的 ZIP 压缩包，点鼠标右键，选 **全部解压** 或 **全部提取**。
+4. 点 **浏览**，选中桌面上的 **蒂法语音** 文件夹，再点 **解压** 或 **提取**。如果下了两个包，对第二个包重复一次，**选同一个文件夹**。
+
+打开桌面上的 **蒂法语音**。对照下表，看看文件有没有放在一起。多一个说明文件没关系。
+
+| 刚才下了几个包 | 在同一个文件夹里应该看到 |
+| --- | --- |
+| 两个完整包 | `TifaVoice102.exe`、`TifaEN.voice.001`、`TifaEN.voice.002` |
+| 一个更新补丁 | `TifaVoice102.exe`、`Tracks.bin` |
+
+如果解压后出现了两个子文件夹，打开它们，把里面的文件都移到 **蒂法语音** 里。**不用点开 `.001` 和 `.002`，安装程序会自动把它们合在一起。**
+
+## 第 3 步　双击安装程序，选对启动器
+
+1. 解压完成后，给蒂法启动器所在的盘留出至少 **4 GB** 空间。
+2. 在 **蒂法语音** 文件夹里双击 **`TifaVoice102.exe`**。如果只看到 `TifaVoice102`，找类型为“应用程序”的那个。
+3. 这时会弹出选文件的窗口。找到你**平时用来玩蒂法 Mod** 的 `vodka-launcher.exe`，选中它，点 **打开**。电脑里有多个 VODKA 时，一定要选能玩到蒂法的那一个。
+4. 弹出确认窗口后，看一眼路径。确认是你的蒂法安装目录，点 **确定**，等它处理完。期间别打开游戏。
+5. 看到 **“英文语音已更新到 1.0.2”** 或 **“已是 1.0.2，无需更新”** 就装好了。点 **确定** 关掉窗口。
+
+> **找不到启动器？** 回到桌面，右键点平时玩蒂法用的快捷方式，选 **打开文件所在的位置**。点窗口上方的地址栏，按 `Ctrl+C` 复制文件夹地址。回到刚才选文件的窗口，点上方地址栏，按 `Ctrl+V`，再按回车，就能到那个文件夹。也可以直接选择同一套蒂法 Mod 里的 `TifaBridge.exe`，或者已经安装的 `TifaMod\TifaEN.voice`。
+
+## 第 4 步　进游戏听声音
+
+像平时一样启动蒂法 Mod，把**配音语言选成英语**。字幕可以继续用中文。找一段露西亚单独说话的对白，听听声音是否已经换成蒂法。
+
+<details>
+<summary>安装遇到问题？点这里</summary>
+
+- **提示文件不完整**　回到第 2 步，对照表格检查。要从解压后的文件夹运行安装程序，别在 ZIP 窗口里直接双击。
+- **提示有 TifaEN.off**　先退出游戏，把 `TifaMod` 里的 `TifaEN.off` 改回 `TifaEN.voice`，再运行安装程序。
+- **提示版本不匹配**　确认选的是蒂法用的启动器。支持 Windows x64 的蒂法 Mod 2.1.6 至 2.1.9 配套版本，适用 VODKA 0.8.1、0.9.0-rc.4 和 0.9.0。暂不支持 LMB 和 LarpCity。
+- **装好了但听不到变化**　检查配音语言是否为英语。如果改过音频解码器，请切回默认的 `libopus`。多人同时说话时，有些句子可能仍是原声。
+
+</details>
+
+<details>
+<summary>装了蒂法 Mod，想暂停换声或恢复旧播放器？</summary>
+
+使用角色版时，退出游戏，将 `TifaMod/TifaEN.voice` 改名为 `TifaEN.off` 即可停用，恢复原名后重新启动即可启用。强制设置 `LARP_OPUS=pure` 会跳过语音替换。
+
+要恢复此前的角色版播放器，请先停用语音，关闭游戏和启动器。将 `TifaMod/vodka.exe.before-EN102` 与上一级目录的 `TifaBridge.exe.before-EN102` 成对恢复为原文件名。如有 `TifaEN.install.json.before-EN102`，也请同时恢复。若从 1.0.0 升级，保留原来的 `.before-TifaEN` 文件，彻底恢复时再按[底包说明](Source/tifa/voice/VoicePack.txt)操作。
+
+</details>
 
 ## 1.0.2 更新内容
 
@@ -26,31 +70,28 @@
 
 **已知限制**　离线回放和 4,403,352 个音频块的无损比对已完成。尚未在游戏中逐场试听。多人抢话、背景噪声和很短的台词仍可能漏替换，或让其他角色短暂出现蒂法的音色。
 
-## English · Tifa Mod voice add-on
+## English · Installing the Tifa Mod voice pack
 
-Use **`TifaVoice102.exe`** with [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 2.1.6–2.1.9. For voice 1.0.0 or 1.0.1, extract only the [cumulative patch](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip). If this is your first voice installation, extract [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) into the same folder. Run `TifaVoice102.exe` and select your Tifa launcher. Close the game and launcher before installation and allow 4 GB of free space after extraction. Use English dialogue and the default libopus decoder.
+Already playing with [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest)? Use **`TifaVoice102.exe`**. Installing the character alone counts as a first voice installation.
+
+1. **Choose your download.** For a first voice install or if you’re unsure, download **both** [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip). If you already installed English Voice 1.0.0 or 1.0.1, download **only** the [update ZIP](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip).
+2. Close the game and launcher. Create a folder on your desktop called **Tifa Voice**. Right-click each ZIP, choose **Extract All**, then browse to that same folder for each extraction.
+3. Open **Tifa Voice**. For a first install, put `TifaVoice102.exe`, `TifaEN.voice.001` and `TifaEN.voice.002` side by side. For the update, put `TifaVoice102.exe` and `Tracks.bin` together. Leave at least 4 GB free on the installation drive.
+4. Double-click **`TifaVoice102.exe`**. Select the `vodka-launcher.exe` you normally use to play as Tifa and click **Open**. To find it, right-click your usual desktop shortcut and choose **Open file location**. You can also select the matching `TifaBridge.exe` or installed `TifaMod\TifaEN.voice`.
+5. Check the path, click **OK** and wait for the installed or up-to-date message. Start the game as usual. Choose **English dialogue** and the default `libopus` decoder. Subtitles can be in any language.
 
 Isolated dialogue uses track IDs. Only mixed scenes use offline speaker recognition. Overlapping voices, noise or very short lines can leave original speech or briefly change another character’s voice. Offline checks are complete. In-game listening is still pending.
 
-## 蒂法角色版停用与恢复
-
-使用角色版时，退出游戏，将 `TifaMod/TifaEN.voice` 改名为 `TifaEN.off` 即可停用，恢复原名后重新启动即可启用。强制设置 `LARP_OPUS=pure` 会跳过语音替换。
-
-要恢复此前的角色版播放器，请先停用语音，关闭游戏和启动器。将 `TifaMod/vodka.exe.before-EN102` 与上一级目录的 `TifaBridge.exe.before-EN102` 成对恢复为原文件名。如有 `TifaEN.install.json.before-EN102`，也请同时恢复。若从 1.0.0 升级，保留原来的 `.before-TifaEN` 文件，彻底恢复时再按[底包说明](Source/tifa/voice/VoicePack.txt)操作。
-
 <details>
-<summary>可选 · 未安装蒂法 Mod，只想更换语音 / Optional voice-only download</summary>
+<summary>只换声音，保留露西亚的外观 · Voice only, without the Tifa character mod</summary>
 
-[下载独立语音工具 TifaVoiceDownloader.exe · 25.18 MB](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)
+1. 用原版 VODKA 配置好游戏，确定原来能正常启动。然后把游戏和启动器都关掉。
+2. [点这里下载独立语音工具（25.18 MB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)。首次安装会自动下载约 3.46 GB 语音，请在安装盘预留 7.1 GB 空间。
+3. 双击 `TifaVoiceDownloader.exe`，点 **选择启动器**，选中原版 `vodka-launcher.exe`，再点 **打开**。请选择使用原版 `vodka.exe` 的入口。
+4. 点 **下载并启用英文语音**，确认目录，等到显示 **已启用**。下载中可以暂停，之后再点下载按钮就能继续。
+5. 用原来的启动器进游戏，把配音语言选成英语。想恢复原声时，再打开下载器，选同一个启动器，点 **切回原声**。
 
-**只换露西亚的英文声音，保留原角色外观。无需安装蒂法角色 Mod。** 使用 Windows x64 和原版 VODKA 0.8.1、0.9.0-rc.4 或 0.9.0。暂不支持 LMB 和 LarpCity。
-
-1. 首次使用 VODKA 时，先配置好游戏和原版 `vodka.exe`，然后退出游戏和启动器。
-2. 运行 `TifaVoiceDownloader.exe`，选择原版 `vodka-launcher.exe`，点击 **下载并启用英文语音**。首次下载约 3.46 GB，安装盘请预留 7.1 GB。可以暂停后续传。
-3. 下载器会自动校验、合并语音文件，添加独立播放器 `vodka-voice.exe`，并切换所选启动器的播放器路径。原来的 `vodka.exe`、游戏文件、模型和存档都会保留。
-4. 完成后用原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕可独立选择。想听回原声时，在下载器里选择同一个启动器，点击 **切回原声**。已下载的语音会保留。
-
-**离线安装**　有完整包 [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) 时，将两个 ZIP 原样放在独立下载器旁，保留原文件名，无需解压。下载器会直接读取本地文件。
+已有两个完整 ZIP 时，保留下载时的文件名，把两个 ZIP 和 `TifaVoiceDownloader.exe` 放在同一个文件夹里。用这个独立工具时，ZIP 不用解压。原版 `vodka.exe`、游戏文件、角色模型和存档会保留。
 
 **[Download TifaVoiceDownloader.exe](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)** to change Lucia’s English voice while keeping her original appearance. No Tifa character mod is required. Use a standard Windows x64 VODKA 0.8.1, 0.9.0-rc.4 or 0.9.0 launcher configured to use the original `vodka.exe`.
 
