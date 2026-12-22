@@ -1,0 +1,35 @@
+蒂法 AI 英文语音包  ·  VODKA 0.8.1 / 0.9.0-rc.4
+
+语音包包含 35,693 条英语音轨，沿用现用蒂法 AI 音色。音频按 48 kHz 单声道 PCM16 无损存储。
+这是露西亚英文对白的 AI 换声版本。多人场景可能听到少量原声，未命中的片段会继续播放游戏原声。
+
+安装
+
+1. 先安装 2.1.6 公开版蒂法角色 Mod，使用 VODKA 0.8.1 或 0.9.0-rc.4。此包不包含角色模型或游戏本体。
+2. 从 GitHub 下载时，将 Part1、Part2 两个 ZIP 分别解压到同一文件夹。
+   TifaVoiceSetup.exe、TifaEN.voice.001 和 TifaEN.voice.002 需放在一起，安装程序将自动合并。
+   如果使用本地单个完整包，解压得到 TifaVoiceSetup.exe 和 TifaEN.voice 即可。
+   下载完成后，解压和安装合计需另留 6.2 GB。
+3. 正常退出游戏和启动器。双击 TifaVoiceSetup.exe，选择平时运行的 vodka-launcher.exe。
+   如果启动器使用其他目录，可直接选择蒂法对应的 TifaBridge.exe。
+4. 确认安装目录后等待复制完成。从原启动器进入游戏，使用英文配音。字幕语言按个人喜好设置。
+
+兼容范围
+
+安装程序自动识别 2.1.6 公开版的 0.8.1 稳定版或 0.9.0-rc.4 核心，换入对应的解码器和桥接程序，
+并在原处保留用于恢复的两个组件。已内置 V3 解码器的入口只需添加语音数据。
+使用默认的 libopus 解码。指定 LARP_OPUS=pure 将跳过语音替换。不支持 LMB 或 LarpCity。
+如提示已有语音文件，安装程序会保留现用文件。请勿直接覆盖其他版本的运行组件。
+
+暂停和移除
+
+先退出游戏和启动器。在 TifaBridge.exe 同级的 TifaMod 目录中，将 TifaEN.voice 改名为 TifaEN.off
+即可暂停替换，改回原名可恢复。要移除音频，只需移走这一个语音文件。
+如果本次安装生成了 TifaBridge.exe.before-TifaEN 和 TifaMod\vodka.exe.before-TifaEN，
+请在升级角色 Mod 前恢复这两个文件。仅在角色版本没有变动时操作，分别移走对应的配套程序，
+再把两个文件的 .before-TifaEN 后缀去掉。没有这两个备份的入口无需替换程序。
+
+这是非官方 AI 换声模组，仅供个人非商业使用。未包含存档、个人配置、原始游戏归档或训练模型。
+项目和代码说明  https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice
+角色 Mod  https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/tag/v2.1.6-pc
+英文音色模型  https://huggingface.co/MasterCorneo/Corneo-Tifa-RVC
