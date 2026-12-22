@@ -184,7 +184,7 @@ pub fn phase(q: &[i16; 640], i: usize) -> (i16, i16, usize, u32) {
     }
 }
 #[inline(always)]
-pub fn predict(q: &[i16; 640], i: usize, taps: &[i16; N], shift: u32) -> i16 {
+pub fn predict(q: &[i16], i: usize, taps: &[i16; N], shift: u32) -> i16 {
     if i >= N {
         (dot(&q[i - N..i], taps).wrapping_add(1 << (shift - 1)) >> shift) as i16
     } else if i >= 2 {
@@ -220,7 +220,7 @@ pub fn decode(src: &[u8], out: &mut [i16; 960], t: &Tables) -> Option<()> {
     if src.len() == 2 || src.len() == 1920 || *src.first()? < 128 {
         return v2::decode(src, out);
     }
-    if src.len() > 1920 || src[0] > 132 {
+    if src.len() > 1920 || (src[0] > 132 && !(136..=140).contains(&src[0])) {
         return None;
     }
     let bytes = 4 + (src[0] & 7) as usize;
@@ -241,11 +241,34 @@ pub fn decode(src: &[u8], out: &mut [i16; 960], t: &Tables) -> Option<()> {
         let (c, b) = scale(LEVEL[i]);
         taps[i] = coef(&taps, i).wrapping_add(r.get(t, c, b)?) << DROP[i];
     }
+    if src[0] >= 136 {
+        read_samples(&mut r, t, &taps, out)?;
+        return (r.s == L && r.data.is_empty()).then_some(());
+    }
     let mut q = [0i16; 640];
+    read_samples(&mut r, t, &taps, &mut q)?;
+    for i in 0..320 {
+        let (p, mask, ctx, k) = phase(&q, i);
+        let e = p.wrapping_add((r.get(t, ctx, k)? ^ mask).wrapping_sub(mask));
+        let b = q[2 * i + 1].wrapping_sub(e >> 1);
+        out[i * 3] = q[2 * i];
+        out[i * 3 + 1] = b;
+        out[i * 3 + 2] = b.wrapping_add(e);
+    }
+    (r.s == L && r.data.is_empty()).then_some(())
+}
+
+#[inline(always)]
+fn read_samples<const K: usize>(
+    r: &mut Reader<'_>,
+    t: &Tables,
+    taps: &[i16; N],
+    q: &mut [i16; K],
+) -> Option<()> {
     #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
-    let mut past = vector::Past::new(&taps);
+    let mut past = vector::Past::new(taps);
     let mut id = 36i16;
-    for tile in 0..640 / TILE {
+    for tile in 0..K / TILE {
         let (c, b) = if tile == 0 { scale(21) } else { scale(11) };
         id = id.checked_add(r.get(t, c, b)?)?;
         if !(0..=67).contains(&id) {
@@ -259,7 +282,7 @@ pub fn decode(src: &[u8], out: &mut [i16; 960], t: &Tables) -> Option<()> {
                     1 => scale(43),
                     _ => (c, b),
                 };
-                q[i] = predict(&q, i, &taps, 8).wrapping_add(r.get(t, ctx, k)?);
+                q[i] = predict(q, i, taps, 8).wrapping_add(r.get(t, ctx, k)?);
                 #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
                 past.insert(q[i]);
             }
@@ -268,19 +291,11 @@ pub fn decode(src: &[u8], out: &mut [i16; 960], t: &Tables) -> Option<()> {
             #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
             let p = past.predict();
             #[cfg(not(all(target_arch = "x86_64", target_feature = "avx2")))]
-            let p = predict(&q, i, &taps, 8);
+            let p = predict(q, i, taps, 8);
             q[i] = p.wrapping_add(r.get(t, c, b)?);
             #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
             past.insert(q[i]);
         }
     }
-    for i in 0..320 {
-        let (p, mask, ctx, k) = phase(&q, i);
-        let e = p.wrapping_add((r.get(t, ctx, k)? ^ mask).wrapping_sub(mask));
-        let b = q[2 * i + 1].wrapping_sub(e >> 1);
-        out[i * 3] = q[2 * i];
-        out[i * 3 + 1] = b;
-        out[i * 3 + 2] = b.wrapping_add(e);
-    }
-    (r.s == L && r.data.is_empty()).then_some(())
+    Some(())
 }

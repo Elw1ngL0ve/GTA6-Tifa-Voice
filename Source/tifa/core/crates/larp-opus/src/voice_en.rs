@@ -8,6 +8,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 #[path = "voice_compact.rs"]
 mod compact;
+#[path = "voice_tracks.rs"]
+pub(crate) mod tracks;
 use compact::v2 as codec;
 use codec::{FRAME, RAW, LENGTH_BITS, LENGTH_MASK};
 
@@ -22,6 +24,7 @@ enum Format {
     Pcm,
     Lossless,
     Compact(Box<compact::Tables>),
+    Tracks(Box<compact::Tables>, Option<Box<tracks::Index>>),
 }
 
 struct Pack {
@@ -59,7 +62,15 @@ impl Pack {
             || entries == 0 || entries > slots || lines == 0 || lines > slots {
             return Err(io::Error::new(io::ErrorKind::InvalidData, "invalid Tifa English voice header"));
         }
-        let (index_offset, table_size, format, label) = if magic == compact::MAGIC {
+        let (index_offset, table_size, mut format, label) = if magic == tracks::PACKED {
+            let (offset,size)=tracks::Index::layout(&head)?;
+            let n=file.metadata()?.len().checked_sub(offset)
+                .filter(|&n|n<=size as u64).ok_or_else(||io::Error::new(io::ErrorKind::InvalidData,"invalid compact ID directory"))?;
+            (offset,n,Format::Tracks(Box::new(compact::Tables::new()),None),"native AWC ID V5")
+        } else if magic == tracks::MAGIC {
+            let (offset, size) = tracks::Index::layout(&head)?;
+            (offset,size as u64,Format::Tracks(Box::new(compact::Tables::new()),None),"native AWC ID V4")
+        } else if magic == compact::MAGIC {
             let size = compact::index_len(entries as usize)
                 .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "oversized voice index"))?;
             (u64le(&head[48..]), size as u64, Format::Compact(Box::new(compact::Tables::new())), "lossless V3")
@@ -76,6 +87,10 @@ impl Pack {
         let mut index = vec![0u8; table_size as usize];
         file.seek(SeekFrom::Start(index_offset))?;
         file.read_exact(&mut index)?;
+        if magic==tracks::PACKED {index=tracks::unpack(&head,&index)?;}
+        if let Format::Tracks(_, directory) = &mut format {
+            *directory = Some(Box::new(tracks::Index::open(&head, &index)?));
+        }
         eprintln!("[Tifa EN] ready, {lines} streams, {entries} packet keys, {label}");
         Ok(Some(Self { file, index, index_offset, format }))
     }
@@ -87,7 +102,7 @@ impl Pack {
     }
 
     #[inline]
-    fn find(&self, packet: &[u8]) -> Option<(u64, usize)> {
+    fn find(&self, packet: &[u8], cursor:&mut tracks::Cursor) -> Option<(u64, usize)> {
         let mut key = 0xcbf29ce484222325_u64 ^ packet.len() as u64;
         for &b in packet {
             key = (key ^ u64::from(b)).wrapping_mul(0x100000001b3);
@@ -96,6 +111,7 @@ impl Pack {
         // second, direct 4-byte check. Generic silence has no entry.
         let tag = u32le(&packet[1..]);
         let (pos, size) = match &self.format {
+            Format::Tracks(_, directory) => return directory.as_ref()?.find(&self.index, self.index_offset, packet, (key,tag),cursor),
             Format::Compact(_) => return compact::find(&self.index, self.index_offset, key, tag),
             Format::Lossless => {
                 let address = u64le(self.lookup::<PACKED_ENTRY>(key, tag)?);
@@ -115,7 +131,7 @@ impl Pack {
     #[inline]
     fn decode(&self, bytes: &[u8], pcm: &mut [i16; FRAME]) -> Option<()> {
         match &self.format {
-            Format::Compact(tables) => compact::decode(bytes, pcm, tables),
+            Format::Compact(tables) | Format::Tracks(tables, _) => compact::decode(bytes, pcm, tables),
             _ => codec::decode(bytes, pcm),
         }
     }
@@ -133,9 +149,14 @@ pub(super) fn load() {
 
 #[inline]
 pub(super) fn replace(packet: &[u8], channels: usize, pcm: &mut [f32]) {
-    if packet.len() < 8 || channels == 0 || pcm.len() != FRAME * channels { return; }
+    play(packet,channels,pcm,&mut tracks::Cursor::default());
+}
+
+#[inline]
+pub(super) fn play(packet: &[u8], channels: usize, pcm: &mut [f32], cursor:&mut tracks::Cursor) {
+    if packet.len() < 8 || channels == 0 || pcm.len() != FRAME * channels { cursor.clear();return; }
     let Some(Some(pack)) = PACK.get() else { return };
-    let Some((pos, size)) = pack.find(packet) else { return };
+    let Some((pos, size)) = pack.find(packet,cursor) else { return };
     let mut bytes = [0u8; RAW];
     let mut decoded = [0i16; FRAME];
     if pack.file.seek_read(&mut bytes[..size], pos).ok() != Some(size)

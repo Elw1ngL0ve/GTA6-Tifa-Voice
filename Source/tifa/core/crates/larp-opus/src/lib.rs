@@ -65,6 +65,15 @@ pub struct Error(pub i32);
 pub struct Decoder {
     st: *mut c_void,
     channels: usize,
+    #[cfg(windows)]
+    voice: voice_en::tracks::Cursor,
+}
+
+/// Remember the file provenance of an uncompressed read without touching game bytes.
+#[inline]
+pub fn observe_awc_read(name:&str, offset:u64, dest:&[u8]) {
+    #[cfg(windows)]
+    if LOCAL_VOICE { voice_en::tracks::observe(name,offset,dest); }
 }
 
 // SAFETY: a libopus decoder has no thread affinity; it is used by one thread at a time (`&mut self`).
@@ -85,7 +94,7 @@ impl Decoder {
         }
         #[cfg(windows)]
         if LOCAL_VOICE { voice_en::load(); }
-        Ok(Decoder { st, channels })
+        Ok(Decoder { st, channels, #[cfg(windows)] voice: Default::default() })
     }
 
     pub fn channels(&self) -> usize {
@@ -100,16 +109,20 @@ impl Decoder {
         let n = unsafe {
             opus_decode_float(self.st, packet.as_ptr(), packet.len() as opus_int32, pcm.as_mut_ptr(), frames as c_int, 0)
         };
+        #[cfg(windows)]
+        if LOCAL_VOICE && n != 960 {self.voice.clear();}
         if n < 0 { return Err(Error(n)); }
         #[cfg(windows)]
         if LOCAL_VOICE && n == 960 {
-            voice_en::replace(packet, self.channels, &mut pcm[..n as usize * self.channels]);
+            voice_en::play(packet, self.channels, &mut pcm[..n as usize * self.channels], &mut self.voice);
         }
         Ok(n as usize)
     }
 
     /// Back to the state of a decoder just made.
     pub fn reset_state(&mut self) -> Result<(), Error> {
+        #[cfg(windows)]
+        if LOCAL_VOICE { self.voice.clear(); }
         // SAFETY: a live decoder and a request without arguments.
         let r = unsafe { opus_decoder_ctl(self.st, RESET_STATE) };
         if r < 0 { Err(Error(r)) } else { Ok(()) }

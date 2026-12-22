@@ -1,15 +1,15 @@
 use crate::codec::*;
-fn fit(q: &[i16; 640]) -> ([i16; N], u32) {
+fn fit(q: &[i16]) -> ([i16; N], u32) {
     // Covariance of the N preceding samples and the predicted sample.
     let mut c = [[0.0f64; N + 1]; N + 1];
     for j in 0..=N {
         let mut s = 0i64;
-        for i in 0..640 - N {
+        for i in 0..q.len() - N {
             s += q[i] as i64 * q[i + j] as i64;
         }
         c[0][j] = s as f64;
         for i in 1..=N - j {
-            s += q[640 - N + i - 1] as i64 * q[640 - N + i + j - 1] as i64
+            s += q[q.len() - N + i - 1] as i64 * q[q.len() - N + i + j - 1] as i64
                 - q[i - 1] as i64 * q[i + j - 1] as i64;
             c[i][i + j] = s as f64;
         }
@@ -80,17 +80,27 @@ pub fn encode(pcm: &[i16; 960], data: &mut Vec<u8>, t: &Tables) -> usize {
         q[2 * i] = a;
         q[2 * i + 1] = b.wrapping_add(c.wrapping_sub(b) >> 1);
     }
-    let (taps, shift) = fit(&q);
+    encode_mode(&q, Some(pcm), data, t)
+}
+// Full-rate scenes include music and effects extending above the RVC band.
+// Select the full-rate predictor per 20 ms block at encode time.
+pub fn wide(pcm: &[i16; 960], data: &mut Vec<u8>, t: &Tables) {
+    encode_mode(pcm, None, data, t);
+}
+fn encode_mode(q: &[i16], original: Option<&[i16; 960]>, data: &mut Vec<u8>, t: &Tables) -> usize {
+    let (taps, shift) = fit(q);
+    let nt = q.len() / TILE;
     data.clear();
     data.resize(PAD, 0);
-    let mut errors = [0i16; 640];
-    let mut ids = [0u8; 640 / TILE];
-    analyze(&q, &taps, shift, &mut errors, &mut ids);
+    let mut errors = [0i16; 960];
+    let mut ids_buf = [0u8; 960 / TILE];
+    let ids = &mut ids_buf[..nt];
+    analyze(q, &taps, shift, &mut errors, ids);
     // Balance quiet/loud regions off-line. Playback always uses just one
     // 16-tap predictor even when the encoder refines it a second time.
     let taps = if ids.iter().max().unwrap() - ids.iter().min().unwrap() >= 5 {
         let mut c = [[0f64; N + 1]; N + 1];
-        for tile in 0..640 / TILE {
+        for tile in 0..nt {
             let lo = (tile * TILE).max(N);
             let hi = (tile + 1) * TILE;
             let mut sum = 0i64;
@@ -113,13 +123,14 @@ pub fn encode(pcm: &[i16; 960], data: &mut Vec<u8>, t: &Tables) -> usize {
             }
         }
         let (next, _) = solve(c);
-        let mut diff = [0i16; 640];
-        let mut levels = [0u8; 640 / TILE];
-        analyze(&q, &next, shift, &mut diff, &mut levels);
+        let mut diff = [0i16; 960];
+        let mut levels_buf = [0u8; 960 / TILE];
+        let levels = &mut levels_buf[..nt];
+        analyze(q, &next, shift, &mut diff, levels);
         if levels.iter().map(|&x| x as u32).sum::<u32>()
             < ids.iter().map(|&x| x as u32).sum::<u32>()
         {
-            ids = levels;
+            ids.copy_from_slice(levels);
             errors = diff;
             next
         } else {
@@ -129,13 +140,16 @@ pub fn encode(pcm: &[i16; 960], data: &mut Vec<u8>, t: &Tables) -> usize {
         taps
     };
     let mut r = Writer { s: L, data };
-    for i in (0..320).rev() {
-        let (p, mask, c, k) = phase(&q, i);
-        let d = pcm[3 * i + 2].wrapping_sub(pcm[3 * i + 1]).wrapping_sub(p);
-        r.put(t, c, k, (d ^ mask).wrapping_sub(mask));
+    if let Some(pcm) = original {
+        let base: &[i16; 640] = q.try_into().unwrap();
+        for i in (0..320).rev() {
+            let (p, mask, c, k) = phase(base, i);
+            let d = pcm[3 * i + 2].wrapping_sub(pcm[3 * i + 1]).wrapping_sub(p);
+            r.put(t, c, k, (d ^ mask).wrapping_sub(mask));
+        }
     }
     let edge_bytes = r.data.len() - PAD;
-    for tile in (0..640 / TILE).rev() {
+    for tile in (0..nt).rev() {
         let (c, b) = scale(ids[tile]);
         for i in (tile * TILE..(tile + 1) * TILE).rev() {
             let (ctx, k) = match i {
@@ -157,18 +171,12 @@ pub fn encode(pcm: &[i16; 960], data: &mut Vec<u8>, t: &Tables) -> usize {
         r.put(t, c, b, (taps[i] >> DROP[i]).wrapping_sub(coef(&taps, i)));
     }
     let len = (64 - r.s.leading_zeros() as usize).div_ceil(8);
-    r.data[0] = 128 + (len - 4) as u8;
+    r.data[0] = (if original.is_none() { 136 } else { 128 }) + (len - 4) as u8;
     r.data.extend_from_slice(&r.s.to_le_bytes()[..len]);
     edge_bytes
 }
-fn analyze(
-    q: &[i16; 640],
-    taps: &[i16; N],
-    shift: u32,
-    errors: &mut [i16; 640],
-    ids: &mut [u8; 640 / TILE],
-) {
-    for tile in 0..640 / TILE {
+fn analyze(q: &[i16], taps: &[i16; N], shift: u32, errors: &mut [i16; 960], ids: &mut [u8]) {
+    for tile in 0..ids.len() {
         let mut sq = 0i64;
         for i in tile * TILE..(tile + 1) * TILE {
             let e = q[i].wrapping_sub(predict(q, i, taps, shift));

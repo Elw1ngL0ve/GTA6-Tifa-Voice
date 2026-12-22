@@ -1,49 +1,60 @@
-# GTA6 蒂法英文语音包
+# GTA6 蒂法英文语音 1.0.2
 
-这个非官方 AI 语音包把露西亚的英文对白换成蒂法音色。需要先安装 [VODKA 版蒂法角色 Mod](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest)。英文配音和字幕语言可以分别设置。
+## [下载独立语音下载器 · TifaVoiceDownloader.exe · 25.18 MB](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)
 
-## 1.0.1 剧情语音更新
+**只换露西亚的英文声音，保留原角色外观。无需安装蒂法角色 Mod。** 使用 Windows x64 和原版 VODKA 0.8.1、0.9.0-rc.4 或 0.9.0。暂不支持 LMB 和 LarpCity。
 
-已装 1.0.0 的用户只需[下载剧情语音补丁](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.1/GTA6-Tifa-Voice-Story-Update.zip)（751.6 MB）。首次安装请先按下方步骤装好 1.0.0。
+1. 首次使用 VODKA 时，先配置好游戏和原版 `vodka.exe`，然后退出游戏和启动器。
+2. 运行 `TifaVoiceDownloader.exe`，选择原版 `vodka-launcher.exe`，点击 **下载并启用英文语音**。首次下载约 3.46 GB，安装盘请预留 7.1 GB。可以暂停后续传。
+3. 下载器会自动校验、合并语音文件，添加独立播放器 `vodka-voice.exe`，并切换所选启动器的播放器路径。原来的 `vodka.exe`、游戏文件、模型和存档都会保留。
+4. 完成后用原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕可独立选择。想听回原声时，在下载器里选择同一个启动器，点击 **切回原声**。已下载的语音会保留。
 
-这次补入了旧清单缺少的过场和任务对白，共 1,271 条音轨。这里的音轨按声道计数，一场戏可能占多条。补丁保留原有 35,693 条音轨和原解码器。游戏播放时无需运行 AI 模型。
+**离线安装**　有完整包 [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) 时，将两个 ZIP 原样放在独立下载器旁，保留原文件名，无需解压。下载器会直接读取本地文件。
 
-1. 退出游戏和启动器，语音包所在磁盘预留 5 GB 空间。
-2. 完整解压补丁，确保 `TifaStoryUpdate.exe` 与 `StoryFix.bin` 在一起。
-3. 运行 `TifaStoryUpdate.exe`，选择平时使用的 `vodka-launcher.exe`、`TifaBridge.exe` 或已安装的 `TifaMod/TifaEN.voice`，核对路径并确认。
-4. 等待校验完成，从原启动器进入游戏。更新器只替换语音文件。已安装补丁时会提示当前版本。
+## 已经安装蒂法角色 Mod
 
-## 首次安装底包
+如果当前启动器指向 `TifaBridge.exe`，请用下表中的角色版安装器。想保留原版角色外观时，请在上方下载器选择另一个指向原版 `vodka.exe` 的 VODKA 入口。
 
-[1.0.0 完整版](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/tag/v1.0.0)有两个 ZIP，合计约 2.98 GB。
-
-| 文件 | 内含 |
+| 当前安装情况 | 需要下载的文件 |
 | --- | --- |
-| [下载 Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.0/GTA6-Tifa-Voice-Part1.zip) · 1.50 GB | 安装程序、中文说明、第一段语音 |
-| [下载 Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.0/GTA6-Tifa-Voice-Part2.zip) · 1.48 GB | 第二段语音 |
+| 已有英文语音 1.0.0 或 1.0.1 | 只需[累积补丁](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip) · 706.94 MB |
+| 首次安装英文语音 | [完整包 Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) · 1.74 GB 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) · 1.72 GB，两个都要下载 |
 
-1. 底包支持 Windows x64 的 VODKA 0.8.1 和 0.9.0-rc.4 所用的[蒂法 2.1.6](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/tag/v2.1.6-pc)，也能识别带 V3 解码器的新版蒂法。LMB 和 LarpCity 暂不支持。
-2. 下载后另留 6.2 GB 空间。将两个 ZIP 分别解压到同一个文件夹，确保 `TifaVoiceSetup.exe`、`TifaEN.voice.001`、`TifaEN.voice.002` 并排放置。
-3. 退出游戏和启动器。运行 `TifaVoiceSetup.exe`，选择平时使用的 `vodka-launcher.exe` 或 `TifaBridge.exe`，确认安装。装完底包再运行上方的 1.0.1 补丁。
+完整包和累积补丁二选一。1.0.2 已包含剧情更新，无需再装 1.0.1。
 
-## 覆盖范围与排查
+角色版支持 [VODKA 版蒂法](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 2.1.6 至 2.1.9 的已知配套组件。
 
-对两个剧情库的 233,768 条音轨做了离线筛查，使用原始音频包和实际语音解码器验证了新增索引。声纹匹配有误差，重叠、噪声大或特别短的台词仍可能保留原声或混入其他声音。离线回放无法保证每个游戏场景都走相同的播放路径。
+1. 关闭游戏和启动器。解压后，安装盘另留 4 GB 空间。若曾把语音改名为 `TifaEN.off`，先改回 `TifaEN.voice`。
+2. 解压到游戏目录以外的新文件夹。更新时将 `Tracks.bin` 与 `TifaVoice102.exe` 放在一起。首次安装时将两个 ZIP 解压到同一文件夹，确保 `TifaEN.voice.001`、`TifaEN.voice.002` 和 `TifaVoice102.exe` 在一起。
+3. 运行 `TifaVoice102.exe`，选择平时使用的 `vodka-launcher.exe`、`TifaBridge.exe` 或已安装的 `TifaMod/TifaEN.voice`，核对路径并确认。安装器会自动合并、校验语音并更新配套播放器和桥接程序。
+4. 等待完成提示后从原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕语言可以单独设置。
 
-请使用英文配音和默认的 libopus 解码器。强制设置 `LARP_OPUS=pure` 会跳过替换。启动器日志应显示 `[Tifa EN] ready, 36964 streams, 4339203 packet keys, lossless V3`。日志里的首次命中仅表示成功替换过一个音频包。
+## 1.0.2 更新内容
 
-退出游戏后，将 `TifaMod/TifaEN.voice` 改名为 `TifaEN.off` 即可暂停，改回原名可恢复。彻底移除或升级角色 Mod 前，请按[安装包说明](Source/tifa/voice/VoicePack.txt)恢复原组件。
+- 露西亚的独立对白按音轨 ID、音频库和原始位置替换。收录 39,048 条独立音轨，另有 39,243 条杰森独立音轨受到保护。
+- 补入部分双人行动和支线任务对白。347 个多人混音场景只在制作时识别说话人，同一句对白的多个声道使用同一份转换录音，以减少重音和叠声。
+- 新版无损压缩保留 48 kHz 音频的全部采样。安装后的语音文件为 3,435,236,467 字节，比 1.0.1 小约 215 MB。游戏运行时无需加载 AI 模型。
+
+**已知限制**　离线回放和 4,403,352 个音频块的无损比对已完成。尚未在游戏中逐场试听。多人抢话、背景噪声和很短的台词仍可能漏替换，或让其他角色短暂出现蒂法的音色。
 
 ## English
 
-[Download the 1.0.1 story update](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.1/GTA6-Tifa-Voice-Story-Update.zip) if you already have the 1.0.0 English voice add-on. It adds 1,271 previously missing tracks from cutscenes and scripted dialogue. Counts include separate channels of the same scene.
+**[Download TifaVoiceDownloader.exe](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)** to change Lucia’s English voice while keeping her original appearance. No Tifa character mod is required. Use a standard Windows x64 VODKA 0.8.1, 0.9.0-rc.4 or 0.9.0 launcher configured to use the original `vodka.exe`.
 
-For a new installation, install [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) on Windows x64, then download [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.0/GTA6-Tifa-Voice-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.0/GTA6-Tifa-Voice-Part2.zip) of the base add-on. Extract both into one folder. Close the game and launcher. Run `TifaVoiceSetup.exe` and select your launcher or bridge.
+Close the game and launcher, run the downloader, select `vodka-launcher.exe` and click **Download and enable**. Allow 7.1 GB of free space for a 3.46 GB download and installation. Downloads can resume. For offline use, place both complete ZIPs beside the downloader without extracting or renaming them. Setup adds a separate voice player and updates the launcher’s player path. Start the game as usual with English dialogue and the default libopus decoder. Choose **Restore original** in the downloader to switch back and keep the downloaded bank.
 
-To update, allow 5 GB of free space and extract the entire patch ZIP. Keep `StoryFix.bin` next to `TifaStoryUpdate.exe`. Run the updater and select your Tifa launcher, bridge or installed `TifaEN.voice`. It verifies both files and replaces only the bank. Use English dialogue and the default libopus decoder. Offline replay covered each added track. Overlapping voices, short lines and noisy scenes may still contain original speech.
+**Already using the Tifa character mod?** If your launcher points to `TifaBridge.exe`, use the character add-on installer instead. For voice 1.0.0 or 1.0.1, extract only the [cumulative patch](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip). For a first character add-on install, extract [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) into the same folder. Run `TifaVoice102.exe` and select your Tifa launcher.
+
+Isolated dialogue uses track IDs. Only mixed scenes use offline speaker recognition. Overlapping voices, noise or very short lines can leave original speech or briefly change another character’s voice. Offline checks are complete. In-game listening is still pending.
+
+## 蒂法角色版停用与恢复
+
+使用角色版时，退出游戏，将 `TifaMod/TifaEN.voice` 改名为 `TifaEN.off` 即可停用，恢复原名后重新启动即可启用。强制设置 `LARP_OPUS=pure` 会跳过语音替换。
+
+要恢复此前的角色版播放器，请先停用语音，关闭游戏和启动器。将 `TifaMod/vodka.exe.before-EN102` 与上一级目录的 `TifaBridge.exe.before-EN102` 成对恢复为原文件名。如有 `TifaEN.install.json.before-EN102`，也请同时恢复。若从 1.0.0 升级，保留原来的 `.before-TifaEN` 文件，彻底恢复时再按[底包说明](Source/tifa/voice/VoicePack.txt)操作。
 
 ## 项目说明
 
-非官方 AI 换声作品，供个人非商业使用。英文音色使用 [MasterCorneo 的 Tifa 模型](https://huggingface.co/MasterCorneo/Corneo-Tifa-RVC)，底包音轨定位参考 [JoJohanse 的音轨表](https://github.com/JoJohanse/mandy-total-replace/tree/v2.0.0)。无损存储保留换声后生成的 48 kHz 单声道 PCM16 采样。语音和角色权利归各自权利人。
+非官方 AI 换声作品，供个人非商业使用。英文音色使用 [MasterCorneo 的 Tifa 模型](https://huggingface.co/MasterCorneo/Corneo-Tifa-RVC)，底包音轨定位参考 [JoJohanse 的音轨表](https://github.com/JoJohanse/mandy-total-replace/tree/v2.0.0)。角色与对白关联参考 [SixNG](https://github.com/holdmysocks/SixNG#dialogue-links)。语音和角色权利归各自权利人。
 
 [代码与构建说明](BUILD.md) · [发布记录](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases)
