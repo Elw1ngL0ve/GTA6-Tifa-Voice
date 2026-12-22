@@ -1,19 +1,6 @@
 # GTA6 蒂法英文语音 1.0.2
 
-## [下载独立语音下载器 · TifaVoiceDownloader.exe · 25.18 MB](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)
-
-**只换露西亚的英文声音，保留原角色外观。无需安装蒂法角色 Mod。** 使用 Windows x64 和原版 VODKA 0.8.1、0.9.0-rc.4 或 0.9.0。暂不支持 LMB 和 LarpCity。
-
-1. 首次使用 VODKA 时，先配置好游戏和原版 `vodka.exe`，然后退出游戏和启动器。
-2. 运行 `TifaVoiceDownloader.exe`，选择原版 `vodka-launcher.exe`，点击 **下载并启用英文语音**。首次下载约 3.46 GB，安装盘请预留 7.1 GB。可以暂停后续传。
-3. 下载器会自动校验、合并语音文件，添加独立播放器 `vodka-voice.exe`，并切换所选启动器的播放器路径。原来的 `vodka.exe`、游戏文件、模型和存档都会保留。
-4. 完成后用原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕可独立选择。想听回原声时，在下载器里选择同一个启动器，点击 **切回原声**。已下载的语音会保留。
-
-**离线安装**　有完整包 [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) 时，将两个 ZIP 原样放在独立下载器旁，保留原文件名，无需解压。下载器会直接读取本地文件。
-
-## 已经安装蒂法角色 Mod
-
-如果当前启动器指向 `TifaBridge.exe`，请用下表中的角色版安装器。想保留原版角色外观时，请在上方下载器选择另一个指向原版 `vodka.exe` 的 VODKA 入口。
+已安装 [VODKA 版蒂法 Mod](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 的玩家，请按当前**语音包版本**选择下载。解压后运行 **`TifaVoice102.exe`**，无需独立下载器。
 
 | 当前安装情况 | 需要下载的文件 |
 | --- | --- |
@@ -22,7 +9,9 @@
 
 完整包和累积补丁二选一。1.0.2 已包含剧情更新，无需再装 1.0.1。
 
-角色版支持 [VODKA 版蒂法](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 2.1.6 至 2.1.9 的已知配套组件。
+### 安装和更新
+
+支持 Windows x64 上的蒂法 Mod 2.1.6 至 2.1.9 及配套的 VODKA 0.8.1、0.9.0-rc.4 和 0.9.0。暂不支持 LMB 和 LarpCity。
 
 1. 关闭游戏和启动器。解压后，安装盘另留 4 GB 空间。若曾把语音改名为 `TifaEN.off`，先改回 `TifaEN.voice`。
 2. 解压到游戏目录以外的新文件夹。更新时将 `Tracks.bin` 与 `TifaVoice102.exe` 放在一起。首次安装时将两个 ZIP 解压到同一文件夹，确保 `TifaEN.voice.001`、`TifaEN.voice.002` 和 `TifaVoice102.exe` 在一起。
@@ -37,13 +26,9 @@
 
 **已知限制**　离线回放和 4,403,352 个音频块的无损比对已完成。尚未在游戏中逐场试听。多人抢话、背景噪声和很短的台词仍可能漏替换，或让其他角色短暂出现蒂法的音色。
 
-## English
+## English · Tifa Mod voice add-on
 
-**[Download TifaVoiceDownloader.exe](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)** to change Lucia’s English voice while keeping her original appearance. No Tifa character mod is required. Use a standard Windows x64 VODKA 0.8.1, 0.9.0-rc.4 or 0.9.0 launcher configured to use the original `vodka.exe`.
-
-Close the game and launcher, run the downloader, select `vodka-launcher.exe` and click **Download and enable**. Allow 7.1 GB of free space for a 3.46 GB download and installation. Downloads can resume. For offline use, place both complete ZIPs beside the downloader without extracting or renaming them. Setup adds a separate voice player and updates the launcher’s player path. Start the game as usual with English dialogue and the default libopus decoder. Choose **Restore original** in the downloader to switch back and keep the downloaded bank.
-
-**Already using the Tifa character mod?** If your launcher points to `TifaBridge.exe`, use the character add-on installer instead. For voice 1.0.0 or 1.0.1, extract only the [cumulative patch](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip). For a first character add-on install, extract [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) into the same folder. Run `TifaVoice102.exe` and select your Tifa launcher.
+Use **`TifaVoice102.exe`** with [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 2.1.6–2.1.9. For voice 1.0.0 or 1.0.1, extract only the [cumulative patch](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip). If this is your first voice installation, extract [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) and [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) into the same folder. Run `TifaVoice102.exe` and select your Tifa launcher. Close the game and launcher before installation and allow 4 GB of free space after extraction. Use English dialogue and the default libopus decoder.
 
 Isolated dialogue uses track IDs. Only mixed scenes use offline speaker recognition. Overlapping voices, noise or very short lines can leave original speech or briefly change another character’s voice. Offline checks are complete. In-game listening is still pending.
 
@@ -52,6 +37,26 @@ Isolated dialogue uses track IDs. Only mixed scenes use offline speaker recognit
 使用角色版时，退出游戏，将 `TifaMod/TifaEN.voice` 改名为 `TifaEN.off` 即可停用，恢复原名后重新启动即可启用。强制设置 `LARP_OPUS=pure` 会跳过语音替换。
 
 要恢复此前的角色版播放器，请先停用语音，关闭游戏和启动器。将 `TifaMod/vodka.exe.before-EN102` 与上一级目录的 `TifaBridge.exe.before-EN102` 成对恢复为原文件名。如有 `TifaEN.install.json.before-EN102`，也请同时恢复。若从 1.0.0 升级，保留原来的 `.before-TifaEN` 文件，彻底恢复时再按[底包说明](Source/tifa/voice/VoicePack.txt)操作。
+
+<details>
+<summary>可选 · 未安装蒂法 Mod，只想更换语音 / Optional voice-only download</summary>
+
+[下载独立语音工具 TifaVoiceDownloader.exe · 25.18 MB](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)
+
+**只换露西亚的英文声音，保留原角色外观。无需安装蒂法角色 Mod。** 使用 Windows x64 和原版 VODKA 0.8.1、0.9.0-rc.4 或 0.9.0。暂不支持 LMB 和 LarpCity。
+
+1. 首次使用 VODKA 时，先配置好游戏和原版 `vodka.exe`，然后退出游戏和启动器。
+2. 运行 `TifaVoiceDownloader.exe`，选择原版 `vodka-launcher.exe`，点击 **下载并启用英文语音**。首次下载约 3.46 GB，安装盘请预留 7.1 GB。可以暂停后续传。
+3. 下载器会自动校验、合并语音文件，添加独立播放器 `vodka-voice.exe`，并切换所选启动器的播放器路径。原来的 `vodka.exe`、游戏文件、模型和存档都会保留。
+4. 完成后用原启动器进入游戏，使用英文配音和默认 libopus 解码器。字幕可独立选择。想听回原声时，在下载器里选择同一个启动器，点击 **切回原声**。已下载的语音会保留。
+
+**离线安装**　有完整包 [Part 1](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip) 和 [Part 2](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip) 时，将两个 ZIP 原样放在独立下载器旁，保留原文件名，无需解压。下载器会直接读取本地文件。
+
+**[Download TifaVoiceDownloader.exe](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)** to change Lucia’s English voice while keeping her original appearance. No Tifa character mod is required. Use a standard Windows x64 VODKA 0.8.1, 0.9.0-rc.4 or 0.9.0 launcher configured to use the original `vodka.exe`.
+
+Close the game and launcher, run the downloader, select `vodka-launcher.exe` and click **Download and enable**. Allow 7.1 GB of free space for a 3.46 GB download and installation. Downloads can resume. For offline use, place both complete ZIPs beside the downloader without extracting or renaming them. Setup adds a separate voice player and updates the launcher’s player path. Start the game as usual with English dialogue and the default libopus decoder. Choose **Restore original** in the downloader to switch back and keep the downloaded bank.
+
+</details>
 
 ## 项目说明
 
