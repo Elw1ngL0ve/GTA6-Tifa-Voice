@@ -8,3 +8,18 @@ The files in Source contain the VODKA voice decoder, installer and build changes
 4. From the merged Source directory on Windows, run python -B tifa/voice/bundle_voice.py with Python 3.12, Windows PowerShell and the base toolchain. The script builds the stable and RC hosts, produces the matching bridge, then writes the local ZIP to out/tifa/voice-en and the two release parts to build/voice-en/voice-kit/published/downloads.
 
 The voice model and original game files are not included. The program code follows the base project's GPL terms. See COPYING and the notices in the original source archive. Audio and third-party assets retain their respective rights.
+
+
+## Story update 1.0.1
+
+The updater is independent of the launcher build. It copies the immutable base audio between the new bank header and the appended update data. It checks the original 1.0.0 bank and the combined SHA-256 before replacing the installed file.
+
+To rebuild the updater in a Windows x64 .NET Framework developer prompt, go to Source/tifa/voice and run
+
+```text
+csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /out:TifaStoryUpdate.exe StoryUpdate.cs StoryPayload.cs
+```
+
+Place StoryFix.bin from the 1.0.1 release next to the executable. The two checksums in StoryPayload.cs identify this exact revision.
+
+The compact/ directory contains the offline Rust encoder, index merger and packet replay harness for auditing the data format. These tools take locally prepared audio and game packet IDs. The speaker model, raw game recordings, conversion cache and game archives are excluded. The update retains the V3 loader in the base release.
