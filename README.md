@@ -1,6 +1,28 @@
 # GTA6 蒂法 Mod 英文语音包 1.0.2
 
-这是给**已经装好蒂法角色 Mod** 的玩家用的。进游戏能看到蒂法，想让她说英语时也换成蒂法的声音，就按下面做。
+## 已装蒂法角色 Mod 2.1.10 或 2.1.11 的玩家看这里
+
+**[点这里下载新版 TifaVoiceDownloader.exe（25.18 MB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)**
+
+1. 退出游戏，把 VODKA 启动器也关掉。
+2. 双击刚下载的 **TifaVoiceDownloader.exe**，点 **选择启动器**。找到平时用来玩蒂法的 **vodka-launcher.exe**，选中它，点 **打开**。也可以选同一套游戏的 **TifaBridge.exe**。
+3. 点 **下载并启用英文语音**。弹窗应写着 **已识别蒂法角色 Mod**，下面的目录应以 **TifaMod** 结尾。看对了再点 **确定**。如果提示独立语音，点取消，重新选择装有蒂法的启动器。
+4. 等到显示 **已启用** 再进游戏。把配音选成 **英语**，音频解码用默认的 **libopus**。字幕可以继续用中文。
+
+**已经装好语音 1.0.2 的玩家不用重下音频。** 第一次安装或升级旧语音时，下载器会取完整包，约 3.46 GB，安装盘请预留 7.1 GB。想暂时关闭语音，再打开下载器，选同一入口，点 **切回原声**，蒂法外观会保留。
+
+**之前下过两个 ZIP？** 把原名的两个 ZIP 和新版下载器放到同一个文件夹，直接运行下载器。已经解压的玩家也可以把 `TifaEN.voice.001`、`TifaEN.voice.002` 放在下载器旁边。2.1.10 和 2.1.11 请跳过压缩包里的旧程序 `TifaVoice102.exe`。
+
+仅支持 Windows x64 的 VODKA 版。LMB 和 LarpCity 暂不支持。只想给露西亚换声音的玩家请看下方独立安装说明。
+
+### English · Tifa Mod 2.1.10 and 2.1.11
+
+Close the game and VODKA. Run the [updated downloader](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe), select your usual `vodka-launcher.exe` or `TifaBridge.exe`, then click **Download and enable**. Confirm **Tifa Mod detected** and a folder ending in **TifaMod**. Launch as usual with English dialogue and default libopus. **Restore original** keeps both the character and the saved bank.
+
+The downloader reuses installed 1.0.2 audio. For a fresh installation or an older bank, allow 7.1 GB for a 3.46 GB download and installation. To work offline, place both original ZIPs or the extracted `.001` and `.002` files beside the downloader. Skip the old `TifaVoice102.exe` inside the archives.
+
+<details>
+<summary>仍在使用蒂法角色 2.1.6 至 2.1.9？点这里看旧版安装方法 · Older Tifa Mod 2.1.6–2.1.9 only</summary>
 
 ## 第 1 步　选一行下载
 
@@ -9,7 +31,7 @@
 | 只装了蒂法人物，第一次装语音，或者不确定自己的语音版本 | 先点 [下载第 1 个压缩包（1.74 GB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part1.zip)，再点 [下载第 2 个压缩包（1.72 GB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-1.0.2-Part2.zip)。**两个都要下** |
 | 已经装过英文语音 1.0.0 或 1.0.1 | 只点 [下载更新补丁（706.94 MB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/GTA6-Tifa-Voice-Update-1.0.2.zip)。**只下这一个** |
 
-**装过蒂法人物，不等于装过语音。** 只装了人物就选第一行。两个方案选一个就够了，装完都是 1.0.2。用蒂法角色 Mod 时，不用下载 `TifaVoiceDownloader.exe`。
+**装过蒂法人物，不等于装过语音。** 只装了人物就选第一行。两个方案选一个就够了，装完都是 1.0.2。用 2.1.6 至 2.1.9 的旧版蒂法角色 Mod 时，不用下载 `TifaVoiceDownloader.exe`。
 
 还没装人物？先去 [蒂法角色 Mod 下载页](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest) 安装 VODKA 版。想保留露西亚的外观、只换声音，展开本页下方的“只换声音”教程。
 
@@ -62,14 +84,6 @@
 
 </details>
 
-## 1.0.2 更新内容
-
-- 露西亚的独立对白按音轨 ID、音频库和原始位置替换。收录 39,048 条独立音轨，另有 39,243 条杰森独立音轨受到保护。
-- 补入部分双人行动和支线任务对白。347 个多人混音场景只在制作时识别说话人，同一句对白的多个声道使用同一份转换录音，以减少重音和叠声。
-- 新版无损压缩保留 48 kHz 音频的全部采样。安装后的语音文件为 3,435,236,467 字节，比 1.0.1 小约 215 MB。游戏运行时无需加载 AI 模型。
-
-**已知限制**　离线回放和 4,403,352 个音频块的无损比对已完成。尚未在游戏中逐场试听。多人抢话、背景噪声和很短的台词仍可能漏替换，或让其他角色短暂出现蒂法的音色。
-
 ## English · Installing the Tifa Mod voice pack
 
 Already playing with [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest)? Use **`TifaVoice102.exe`**. Installing the character alone counts as a first voice installation.
@@ -81,6 +95,17 @@ Already playing with [Tifa for VODKA](https://github.com/Elw1ngL0ve/GTA6-Tifa/re
 5. Check the path, click **OK** and wait for the installed or up-to-date message. Start the game as usual. Choose **English dialogue** and the default `libopus` decoder. Subtitles can be in any language.
 
 Isolated dialogue uses track IDs. Only mixed scenes use offline speaker recognition. Overlapping voices, noise or very short lines can leave original speech or briefly change another character’s voice. Offline checks are complete. In-game listening is still pending.
+
+
+</details>
+
+## 1.0.2 更新内容
+
+- 露西亚的独立对白按音轨 ID、音频库和原始位置替换。收录 39,048 条独立音轨，另有 39,243 条杰森独立音轨受到保护。
+- 补入部分双人行动和支线任务对白。347 个多人混音场景只在制作时识别说话人，同一句对白的多个声道使用同一份转换录音，以减少重音和叠声。
+- 新版无损压缩保留 48 kHz 音频的全部采样。安装后的语音文件为 3,435,236,467 字节，比 1.0.1 小约 215 MB。游戏运行时无需加载 AI 模型。
+
+**已知限制**　离线回放和 4,403,352 个音频块的无损比对已完成。尚未在游戏中逐场试听。多人抢话、背景噪声和很短的台词仍可能漏替换，或让其他角色短暂出现蒂法的音色。
 
 <details>
 <summary>只换声音，保留露西亚的外观 · Voice only, without the Tifa character mod</summary>
