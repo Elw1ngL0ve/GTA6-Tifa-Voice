@@ -1,6 +1,8 @@
 # Building the Tifa English voice add-on
 
-## Standalone voice downloader 1.0.2
+## Standalone voice downloader 1.0.2.4
+
+The v090 resource now uses VODKA 0.9.2 (330ec3044bb2). The v081 resource remains on 0.8.1.
 
 The standalone and character installations share the audio bank. Only the standalone player targets the original game image. It runs next to the original VODKA player, reusing the launcher’s game path, data, shaders and bindings. The downloader switches the `larpExe` field in the current launcher configuration and restores it on request.
 
