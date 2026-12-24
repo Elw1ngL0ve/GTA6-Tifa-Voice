@@ -1,6 +1,6 @@
 # Building the Tifa English voice add-on
 
-## Standalone voice downloader 1.0.2.4
+## Standalone voice downloader 1.0.2.5
 
 The v090 resource now uses VODKA 0.9.2 (330ec3044bb2). The v081 resource remains on 0.8.1.
 

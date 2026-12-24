@@ -2,11 +2,13 @@
 
 **VODKA 0.9.2 玩家**请先更新[蒂法角色 Mod](https://github.com/Elw1ngL0ve/GTA6-Tifa/releases/latest)，再打开下方的新版下载器。只换语音的玩家可以直接用下载器升级播放器。已装的 1.0.2 音频可复用。
 
-## 已装蒂法角色 Mod 2.1.10 至 2.1.14 的玩家看这里
+## 已装蒂法角色 Mod 2.1.10 至 2.1.16 的玩家看这里
 
 **[点这里下载新版 TifaVoiceDownloader.exe（25.81 MB）](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe)**
 
-**下载器自动更新**　1.0.2.3 可自动升级至 1.0.2.4，更早版本请手动下载 1.0.2.4。以后每次打开它都会自动检查更新。看到“下载器已更新”后，下次打开就是新版。更新下载器不会重下语音。断网时仍可用原来的程序和本地语音包。
+下载器 1.0.2.5 在确认窗口显示已安装的蒂法版本、语音格式和启用状态。已安装 ID05 的玩家可继续使用原音频。
+
+**下载器自动更新**　1.0.2.3 和 1.0.2.4 可自动升级至 1.0.2.5，更早版本请手动下载 1.0.2.5。以后每次打开它都会自动检查更新。看到“下载器已更新”后，下次打开就是新版。更新下载器不会重下语音。断网时仍可用原来的程序和本地语音包。
 
 1. 退出游戏，把 VODKA 启动器也关掉。
 2. 双击刚下载的 **TifaVoiceDownloader.exe**，点 **选择启动器**。找到平时用来玩蒂法的 **vodka-launcher.exe**，选中它，点 **打开**。也可以选同一套游戏的 **TifaBridge.exe**。
@@ -15,17 +17,19 @@
 
 **已经装好语音 1.0.2 的玩家不用重下音频。** 第一次安装或升级旧语音时，下载器会取完整包，约 3.46 GB，安装盘请预留 7.1 GB。想暂时关闭语音，再打开下载器，选同一入口，点 **切回原声**，蒂法外观会保留。
 
-**之前下过两个 ZIP？** 把原名的两个 ZIP 和新版下载器放到同一个文件夹，直接运行下载器。已经解压的玩家也可以把 `TifaEN.voice.001`、`TifaEN.voice.002` 放在下载器旁边。2.1.10 至 2.1.14 请跳过压缩包里的旧程序 `TifaVoice102.exe`。
+**之前下过两个 ZIP？** 把原名的两个 ZIP 和新版下载器放到同一个文件夹，直接运行下载器。已经解压的玩家也可以把 `TifaEN.voice.001`、`TifaEN.voice.002` 放在下载器旁边。2.1.10 至 2.1.16 请跳过压缩包里的旧程序 `TifaVoice102.exe`。
 
 仅支持 Windows x64 的 VODKA 版。LMB 和 LarpCity 暂不支持。只想给露西亚换声音的玩家请看下方独立安装说明。
 
-### English · Tifa Mod 2.1.10 through 2.1.14
+### English · Tifa Mod 2.1.10 through 2.1.16
 
-For VODKA 0.9.2, update the character mod to 2.1.14 first. Voice-only users can update the player with downloader 1.0.2.4. Both modes reuse the 1.0.2 audio bank.
+For VODKA 0.9.2, update the character mod to 2.1.16 first. Voice-only users can update the player with downloader 1.0.2.5. Both modes reuse the 1.0.2 audio bank.
 
 Close the game and VODKA. Run the [updated downloader](https://github.com/Elw1ngL0ve/GTA6-Tifa-Voice/releases/download/v1.0.2/TifaVoiceDownloader.exe), select your usual `vodka-launcher.exe` or `TifaBridge.exe`, then click **Download and enable**. Confirm **Tifa Mod detected** and a folder ending in **TifaMod**. Launch as usual with English dialogue and default libopus. **Restore original** keeps both the character and the saved bank.
 
-**Automatic downloader updates** — 1.0.2.3 can update to 1.0.2.4 automatically. Replace earlier copies manually. On startup the downloader checks for a signed update in the background. When it says the update is ready, reopen it to use the new version. Existing files still work offline.
+Downloader 1.0.2.5 shows the installed Tifa version, voice bank format and activation status before confirmation. Existing ID05 audio can be reused.
+
+**Automatic downloader updates** — 1.0.2.3 and 1.0.2.4 can update to 1.0.2.5 automatically. Replace earlier copies manually. On startup the downloader checks for a signed update in the background. When it says the update is ready, reopen it to use the new version. Existing files still work offline.
 
 The downloader reuses installed 1.0.2 audio. For a fresh installation or an older bank, allow 7.1 GB for a 3.46 GB download and installation. To work offline, place both original ZIPs or the extracted `.001` and `.002` files beside the downloader. Skip the old `TifaVoice102.exe` inside the archives.
 

@@ -18,8 +18,8 @@ using System.Drawing;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Tifa English Voice • VODKA")]
-[assembly: AssemblyVersion("1.0.2.4")]
-[assembly: AssemblyFileVersion("1.0.2.4")]
+[assembly: AssemblyVersion("1.0.2.5")]
+[assembly: AssemblyFileVersion("1.0.2.5")]
 
 internal sealed class VoiceDownloader : Form {
     const string UpdateKey="<RSAKeyValue><Modulus>uDAfUMwKtv2so/QwjGS1xN4gsDsJkGLbtHd93Ywy3nPQfN/pxNW6yOg7ZO+gGIzviGbufwUkcyewRishC+10HknfSbl/UiCE2cDMxzcczNcmO+vEoFBcyovVFEtZRysrQzkJUi9AUa4h+8zskvsR8DLBXRrlZStOuQ7OsX39CNpJIaoEgOvshdUJWaWRHxSkP6OnyNF22stPXIvZy++0BbYktAuFpEteCGBY0MSQXfCSCZ/FLb0uVfoVRvmQIDcUCjH26SSDQJKkv0ylUFG6joxqX/0CswMDqUjK+UbeaddBM6q77dEdiom+9IMwA+NhT0V4SoLFk7BZSupRsojOzeXkTLeWuw3F+IKdA1UO69kii05AljX/l3bMeO738L6rt/KJfyAy51ax6wDMJtr5QvUNCaIkrS7/pvqOd5muLFir5iexsPPIF5KQmGrJ8vG30WL5tuCM2sDtETr+Wa+zYgYzwW2x8MVdw4Iowz4TNwxWOAmAZgoUUcHBOwra7m4B</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
@@ -599,6 +599,23 @@ internal sealed class VoiceDownloader : Form {
                 T("已识别蒂法角色 Mod。启用英文语音？已有 1.0.2 会直接复用，缺少时将下载完整包。","Tifa Mod detected. Enable English voice? The existing 1.0.2 bank will be reused or downloaded if missing.")):
                 original?T("切回原版播放器并保留下载的语音？","Restore the original player and keep the downloaded voice bank?"):
                 T("下载并启用独立语音？原版 vodka.exe 将保留。","Download and enable English voice? The original vodka.exe will be kept.");
+            if(p.Mod) {
+                // Show the installed bridge version. The reader and install
+                // record remain authoritative, including for future builds.
+                var v=System.Diagnostics.FileVersionInfo.GetVersionInfo(p.Bridge);
+                string tag=v.FileMajorPart+"."+v.FileMinorPart+"."+v.FileBuildPart;
+                string bank=p.Active?p.Audio:p.Off;
+                string state=T("尚未安装","Not installed");
+                if(File.Exists(bank)){
+                    byte[] header=new byte[8];
+                    using(var stream=File.OpenRead(bank)){
+                        string magic=Encoding.ASCII.GetString(header,0,stream.Read(header,0,8));
+                        state=magic=="TIFAID05"?"ID05":magic=="TIFAID04"?"ID04":T("其他格式","Other format");
+                    }
+                    state+=p.Active?T("（已启用）"," (enabled)"):T("（已停用）"," (disabled)");
+                }
+                message=T("蒂法角色 Mod ","Tifa Mod ")+tag+T("  ·  当前语音 ","  ·  Current voice ")+state+"\r\n\r\n"+message;
+            }
             if(MessageBox.Show(this,message+"\r\n\r\n"+p.Dir,Title,MessageBoxButtons.OKCancel,MessageBoxIcon.Question)!=DialogResult.OK)return;
             await Task.Run(delegate{
                 bool owned;
