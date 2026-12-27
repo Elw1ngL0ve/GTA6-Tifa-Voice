@@ -1,6 +1,13 @@
 # Building the Tifa English voice add-on
 
-## Standalone voice downloader 1.0.2.5
+## Voice downloader 1.0.3.0
+
+The program uses the existing 1.0.2 audio endpoints. Character mode checks the current launcher configuration, installation ownership and ID05 markers inside the x64 player. Standalone mode still verifies original VODKA binaries. The read-only command `TifaVoiceDownloader.exe --probe "C:\VODKA\vodka-launcher.exe"` emits UTF-8 JSON to redirected stdout. Exit codes are 0 for compatible, 1 for rejected and 2 for bad arguments. A bank label denotes its header only. Actual reuse requires the full SHA-256 digest.
+
+To exercise trusted local releases offline, run `python -B VerifyVoice.py <VODKA-source-tools-folder> <downloader.exe> <setup.exe> [more-setups...]`. It requires Python 3.10+ and the tools folder from the 2.1.18 character sources. Test inputs stay in a temporary folder.
+
+The existing signed feed is independent of the audio and downloader assets. Only publish a new feed signed by the original release signer after verifying that the corresponding EXE is available. A signature for an older release cannot be reused.
+
 
 The v090 resource now uses VODKA 0.9.2 (330ec3044bb2). The v081 resource remains on 0.8.1.
 
@@ -83,3 +90,7 @@ csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /r:System.We
 Place StoryFix.bin from the 1.0.1 release next to the executable. The two checksums in StoryPayload.cs identify this exact revision.
 
 The compact/ directory contains the offline Rust encoder, index merger and packet replay harness for auditing the data format. These tools take locally prepared audio and game packet IDs. The speaker model, raw game recordings, conversion cache and game archives are excluded. The update retains the V3 loader in the base release.
+
+### Signed-feed regression
+
+Compile VerifyUpdate.cs with .NET Framework csc /platform:x64 /r:System.Web.Extensions.dll. Pass the trusted 1.0.2.5 EXE, the newly built EXE and the original signed 1.0.2.5 feed as three arguments. The test loads local binaries for reflection and uses a temporary mock profile. It verifies the existing feed, rejects altered or incomplete manifests and rejects an executable that does not match the signed entry. No installation or update is performed.
